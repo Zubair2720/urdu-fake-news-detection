@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urdu Fake News Detector</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main dir="rtl">
+  <h1>اردو جعلی خبر کی پہچان</h1>
+  <p class="sub">خبر کا متن نیچے لکھیں یا پیسٹ کریں، پھر "خبر جانچیں" دبائیں۔</p>
+
+  <textarea id="news" aria-label="خبر کا متن" placeholder="یہاں اردو خبر لکھیں..."></textarea>
+
+  <div class="row">
+    <button id="check">خبر جانچیں</button>
+    <button id="clear" class="plain">صاف کریں</button>
+    <span id="count">الفاظ: 0</span>
+  </div>
+
+  <div id="result" role="status" hidden>
+    <strong id="title"></strong>
+    <span id="detail"></span>
+  </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
