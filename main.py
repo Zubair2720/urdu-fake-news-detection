@@ -7,6 +7,7 @@ import string
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 
 # Base directory
 BASE_DIR = Path(__file__).parent
@@ -45,7 +46,10 @@ app.add_middleware(
 
 # Input schema
 class NewsInput(BaseModel):
-    news: str = Field(min_length=1, description="Urdu news text")
+    news: str = Field(
+        min_length=1,
+        description="Urdu news text"
+    )
 
 # Text preprocessing
 def preprocess_text(txt):
@@ -66,11 +70,18 @@ def preprocess_text(txt):
     return ' '.join(new_words)
 
 
-# Home route
+# Frontend paths
+FRONTEND_FILE = BASE_DIR / "index.html"
+
+# Home route - Frontend
 @app.get("/")
 def home():
+
+    if FRONTEND_FILE.exists():
+        return FileResponse(FRONTEND_FILE)
+
     return {
-        "message": "Urdu Fake News Detection API is running"
+        "message": "Frontend index.html not found"
     }
 
 
