@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import joblib
 import re
@@ -46,10 +45,7 @@ app.add_middleware(
 
 # Input schema
 class NewsInput(BaseModel):
-    news: str = Field(
-        min_length=1,
-        description="Urdu news text"
-    )
+    news: str = Field(min_length=1, description="Urdu news text")
 
 # Text preprocessing
 def preprocess_text(txt):
@@ -70,19 +66,20 @@ def preprocess_text(txt):
     return ' '.join(new_words)
 
 
-# Frontend paths
-FRONTEND_FILE = BASE_DIR / "index.html"
-
-# Home route - Frontend
+# Frontend routes
 @app.get("/")
 def home():
+    return FileResponse(BASE_DIR / "index.html")
 
-    if FRONTEND_FILE.exists():
-        return FileResponse(FRONTEND_FILE)
 
-    return {
-        "message": "Frontend index.html not found"
-    }
+@app.get("/style.css")
+def css():
+    return FileResponse(BASE_DIR / "style.css", media_type="text/css")
+
+
+@app.get("/script.js")
+def js():
+    return FileResponse(BASE_DIR / "script.js", media_type="application/javascript")
 
 
 # Prediction route
